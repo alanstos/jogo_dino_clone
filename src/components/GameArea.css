@@ -1,0 +1,72 @@
+.game-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  height: 300px;
+  background: linear-gradient(180deg, #0d1117 0%, #161b22 100%);
+  border: 2px solid var(--neon-cyan-dim);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(102, 252, 241, 0.2);
+  user-select: none;
+}
+
+.start-screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+  background: rgba(11, 12, 16, 0.8);
+  padding: 20px 40px;
+  border-radius: 8px;
+  border: 1px solid var(--neon-pink);
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.3);
+  backdrop-filter: blur(4px);
+}
+
+.start-screen h2 {
+  color: var(--neon-pink);
+  margin-bottom: 10px;
+  text-shadow: 0 0 8px var(--neon-pink);
+}
+
+.start-screen p {
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.world {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 20px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--neon-cyan),
+    var(--neon-cyan) 20px,
+    var(--neon-cyan-dim) 20px,
+    var(--neon-cyan-dim) 40px
+  );
+  box-shadow: 0 -2px 10px rgba(102, 252, 241, 0.5);
+  transform: translateX(0);
+}
+
+.world.moving .ground {
+  animation: scrollGround 0.5s linear infinite;
+}
+
+@keyframes scrollGround {
+  from { transform: translateX(0); }
+  to { transform: translateX(-56px); } /* based on background pattern width */
+}

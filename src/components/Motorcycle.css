@@ -1,0 +1,19 @@
+.motorcycle {
+  position: absolute;
+  left: 50px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Add a neon glow under the bike */
+  filter: drop-shadow(0 0 8px var(--neon-pink));
+  will-change: bottom;
+}
+
+.motorcycle img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transform: scaleX(-1); /* Inverte a imagem para virar à direita */
+}
